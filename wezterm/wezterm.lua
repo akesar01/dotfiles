@@ -10,6 +10,9 @@ config.macos_window_background_blur = 50
 config.hide_tab_bar_if_only_one_tab = true
 config.window_decorations = "RESIZE"
 config.animation_fps = 1
+-- Both Option keys act as Alt (for herdr shortcuts) instead of typing special characters.
+config.send_composed_key_when_left_alt_is_pressed = false
+config.send_composed_key_when_right_alt_is_pressed = false
 
 local act = wezterm.action
 
