@@ -1,3 +1,5 @@
+vim.opt.number = true
+
 require("config.lazy")
 require("config.lsp")
 require("config.git")
