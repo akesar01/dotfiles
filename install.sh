@@ -19,3 +19,11 @@ link nvim
 link wezterm
 # starship reads a single file, not a dir
 ln -sfn "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml" && echo "linked ~/.config/starship.toml"
+# herdr: link only config.toml (the dir also holds sockets, logs, session state)
+mkdir -p "$HOME/.config/herdr"
+dst="$HOME/.config/herdr/config.toml"
+if [ -e "$dst" ] && [ ! -L "$dst" ]; then mv "$dst" "$dst.bak-$(date +%Y%m%d-%H%M%S)"; echo "moved existing $dst aside"; fi
+ln -sfn "$DOTFILES/herdr/config.toml" "$dst" && echo "linked $dst"
+if command -v herdr >/dev/null && ! herdr plugin list 2>/dev/null | grep -q '^- annotate '; then
+  herdr plugin install --yes plannotator/herdr-annotate
+fi
